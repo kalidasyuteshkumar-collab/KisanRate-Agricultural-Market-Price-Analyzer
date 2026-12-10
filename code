@@ -1,0 +1,183 @@
+import java.util.*;
+
+class MarketPrice {
+    String market;
+    String crop;
+    double price;
+
+    MarketPrice(String market, String crop, double price) {
+        this.market = market;
+        this.crop = crop;
+        this.price = price;
+    }
+}
+
+class KisanRate {
+
+    static HashMap<String, ArrayList<MarketPrice>> data =
+            new HashMap<>();
+
+    // Add market price
+    static void addPrice(String crop, String market, double price) {
+        data.putIfAbsent(crop, new ArrayList<>());
+        data.get(crop).add(new MarketPrice(market, crop, price));
+    }
+
+    // Display all prices of a crop
+    static void displayPrices(String crop) {
+        if (!data.containsKey(crop)) {
+            System.out.println("Crop not found!");
+            return;
+        }
+
+        System.out.println("\nMarket Prices for " + crop);
+
+        for (MarketPrice m : data.get(crop)) {
+            System.out.println(m.market + " : Rs." + m.price);
+        }
+    }
+
+    // Find the best market
+    static void findBestPrice(String crop) {
+        if (!data.containsKey(crop) || data.get(crop).isEmpty()) {
+            System.out.println("No price records found!");
+            return;
+        }
+
+        MarketPrice best = data.get(crop).get(0);
+
+        for (MarketPrice m : data.get(crop)) {
+            if (m.price > best.price) {
+                best = m;
+            }
+        }
+
+        System.out.println("\nBest Market: " + best.market);
+        System.out.println("Highest Price: Rs." + best.price);
+    }
+
+    // Calculate average price
+    static void calculateAverage(String crop) {
+        if (!data.containsKey(crop) || data.get(crop).isEmpty()) {
+            System.out.println("No price records found!");
+            return;
+        }
+
+        double sum = 0;
+
+        for (MarketPrice m : data.get(crop)) {
+            sum += m.price;
+        }
+
+        double average = sum / data.get(crop).size();
+
+        System.out.println("Average Price: Rs." +
+                String.format("%.1f", average));
+    }
+
+    // Update market price
+    static void updatePrice(String crop, String market,
+                            double newPrice) {
+        if (!data.containsKey(crop)) {
+            System.out.println("Crop not found!");
+            return;
+        }
+
+        for (MarketPrice m : data.get(crop)) {
+            if (m.market.equalsIgnoreCase(market)) {
+                m.price = newPrice;
+                System.out.println("Price updated successfully!");
+                return;
+            }
+        }
+
+        System.out.println("Market not found!");
+    }
+
+    // Recursive method for calculating total prices
+    static double recursiveTotal(ArrayList<MarketPrice> list,
+                                 int index) {
+        if (index == list.size()) {
+            return 0;
+        }
+
+        return list.get(index).price +
+                recursiveTotal(list, index + 1);
+    }
+
+    public static void main(String[] args) {
+
+        // Sample tomato market prices
+        addPrice("Tomato", "Market A", 31);
+        addPrice("Tomato", "Market B", 29);
+        addPrice("Tomato", "Market C", 27);
+        addPrice("Tomato", "Market D", 25);
+        addPrice("Tomato", "Market E", 24);
+        addPrice("Tomato", "Market F", 22);
+        addPrice("Tomato", "Market G", 21);
+        addPrice("Tomato", "Market H", 20);
+        addPrice("Tomato", "Market I", 19);
+        addPrice("Tomato", "Market J", 28);
+        addPrice("Tomato", "Market K", 26);
+        addPrice("Tomato", "Market L", 23);
+
+        Scanner sc = new Scanner(System.in);
+
+        int choice;
+
+        do {
+            System.out.println("\n===== KISANRATE =====");
+            System.out.println("1. Display Prices");
+            System.out.println("2. Find Best Market");
+            System.out.println("3. Calculate Average Price");
+            System.out.println("4. Update Price");
+            System.out.println("5. Recursive Total");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    displayPrices("Tomato");
+                    break;
+
+                case 2:
+                    findBestPrice("Tomato");
+                    break;
+
+                case 3:
+                    calculateAverage("Tomato");
+                    break;
+
+                case 4:
+                    System.out.print("Enter market name: ");
+                    String market = sc.next();
+
+                    System.out.print("Enter new price: ");
+                    double price = sc.nextDouble();
+
+                    updatePrice("Tomato", market, price);
+                    break;
+
+                case 5:
+                    double total = recursiveTotal(
+                            data.get("Tomato"), 0);
+
+                    System.out.println("Total of all prices: Rs." + total);
+                    break;
+
+                case 6:
+                    System.out.println("Thank you for using KisanRate!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 6);
+
+        sc.close();
+    }
+}
