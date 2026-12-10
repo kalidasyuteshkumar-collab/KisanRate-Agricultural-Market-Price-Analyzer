@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KisanRate | Agricultural Market Price Analyzer</title>
+<style>
+:root {
+  --green: #176b3a;
+  --green2: #239b56;
+  --light: #edf8ef;
+  --ink: #183326;
+  --muted: #65766b;
+  --line: #dce9df;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5faf5;
+  color: var(--ink);
+}
+header {
+  background: linear-gradient(120deg,#145c32,#239b56);
+  color: white;
+  padding: 24px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.brand { display: flex; align-items: center; gap: 13px; }
+.logo {
+  font-size: 32px;
+  background: #ffffff22;
+  padding: 10px 13px;
+  border-radius: 14px;
+}
+h1 { font-size: 27px; margin: 0 0 5px; }
+header p { margin: 0; color: #e4f5e8; }
+.header-tag {
+  border: 1px solid #ffffff66;
+  border-radius: 30px;
+  padding: 9px 14px;
+  font-size: 13px;
+}
+nav {
+  background: white;
+  padding: 13px 6%;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  box-shadow: 0 3px 12px #173e2510;
+}
+nav a {
+  color: var(--green);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+nav a:hover { background: var(--light); }
+main { max-width: 1180px; margin: 28px auto; padding: 0 20px; }
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+h2 { margin: 0 0 7px; font-size: 23px; }
+.sub { color: var(--muted); margin: 0; font-size: 14px; }
+.sample {
+  background: #fff4d8;
+  color: #805a00;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.stat,.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(20,80,43,.09);
+}
+.stat { padding: 18px; }
+.stat .label { color: var(--muted); font-size: 13px; }
+.stat strong {
+  display: block;
+  font-size: 25px;
+  margin-top: 8px;
+  color: var(--green);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.panel { padding: 20px; margin-bottom: 18px; }
+.panel h3 { margin: 0 0 15px; font-size: 18px; }
+.toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+input,select {
+  padding: 11px 12px;
+  border: 1px solid #cbdccf;
+  border-radius: 9px;
+  font-size: 14px;
+  background: white;
+  color: var(--ink);
+}
+.toolbar input { flex: 1; min-width: 170px; }
+button {
+  border: 0;
+  background: var(--green2);
+  color: white;
+  padding: 11px 15px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: var(--green); }
+button.secondary { background: #e9f5ec; color: var(--green); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th,td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid #edf2ee;
+}
+th {
+  color: #617367;
+  background: #f7fbf7;
+  font-size: 12px;
+}
+.price { font-weight: bold; color: var(--green); }
+.best { background: #eff9f0; }
+.pill {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e8f5eb;
+  color: #176b3a;
+  font-size: 12px;
+  font-weight: bold;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.form-grid input,.form-grid select { width: 100%; }
+.form-grid button { grid-column: 1/-1; }
+.result {
+  background: #f0f8f1;
+  border: 1px solid #d6ead9;
+  padding: 14px;
+  border-radius: 10px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+.mini-list { display: grid; gap: 10px; }
+.market-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf2ee;
+}
+.bar-wrap {
+  height: 8px;
+  background: #edf3ee;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg,#239b56,#83c995);
+  border-radius: 20px;
+}
+#message { min-height: 20px; color: var(--green); font-size: 13px; }
+footer { text-align: center; color: #718076; padding: 24px; font-size: 13px; }
+
+@media(max-width:850px) {
+  .stats { grid-template-columns: repeat(2,1fr); }
+  .layout { grid-template-columns: 1fr; }
+}
+@media(max-width:500px) {
+  h1 { font-size: 22px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat { padding: 14px; }
+  .stat strong { font-size: 21px; }
+  .panel { padding: 14px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">🌾</div>
+    <div>
+      <h1>KisanRate</h1>
+      <p>Agricultural Market Price Analyzer</p>
+    </div>
+  </div>
+  <div class="header-tag">FAIR PRICES. SMARTER FARMING.</div>
+</header>
+
+<nav>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#prices">Market Prices</a>
+  <a href="#compare">Compare Markets</a>
+  <a href="#manage">Manage Prices</a>
+  <a href="#algorithm">Algorithms</a>
+</nav>
+
+<main>
+<section class="welcome" id="dashboard">
+  <div>
+    <h2>Welcome to KisanRate 👋</h2>
+    <p class="sub">View crop prices, compare markets and make informed selling decisions.</p>
+  </div>
+  <div class="sample">⚠ Demonstration website · Illustrative sample prices only</div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <span class="label">Crop Selected</span>
+    <strong id="statCrop">Tomato</strong>
+  </div>
+  <div class="stat">
+    <span class="label">Markets Available</span>
+    <strong id="statMarkets">12</strong>
+  </div>
+  <div class="stat">
+    <span class="label">Best Price</span>
+    <strong id="statBest">₹31/kg</strong>
+  </div>
+  <div class="stat">
+    <span class="label">Average Price</span>
+    <strong id="statAverage">₹24.6/kg</strong>
+  </div>
+</section>
+
+<div class="layout">
+<section class="panel" id="prices">
+  <h3>📊 Market Prices</h3>
+  <div class="toolbar">
+    <select id="cropSelect">
+      <option>Tomato</option>
+      <option>Wheat</option>
+      <option>Onion</option>
+    </select>
+    <input id="searchMarket" placeholder="Search market...">
+  </div>
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Market</th>
+          <th>Crop</th>
+          <th>Price</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="priceRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="compare">
+  <h3>🏆 Best Market</h3>
+  <p class="sub">Highest available price for the selected crop.</p>
+  <div class="result" id="bestResult"></div>
+  <h3 style="margin-top:22px">Average Market Price</h3>
+  <div class="result" id="averageResult"></div>
+</section>
+</div>
+
+<div class="layout">
+<section class="panel">
+  <h3>📈 Price Comparison</h3>
+  <div id="chartList" class="mini-list"></div>
+</section>
+
+<section class="panel" id="manage">
+  <h3>✏️ Add / Update Market Price</h3>
+  <div class="form-grid">
+    <select id="formCrop">
+      <option>Tomato</option>
+      <option>Wheat</option>
+      <option>Onion</option>
+    </select>
+    <input id="formMarket" placeholder="Market name">
+    <input id="formPrice" type="number" min="0" step="0.01" placeholder="Price (₹)">
+    <button onclick="savePrice()">Save Price Record</button>
+  </div>
+  <div id="message" aria-live="polite"></div>
+  <p class="sub">Enter an existing market name to update its price, or a new name to add a market.</p>
+</section>
+</div>
+
+<section class="panel" id="algorithm">
+  <h3>💻 Algorithm Demonstration (CO-1 & CO-2)</h3>
+  <p class="sub">These examples demonstrate the algorithms used in KisanRate.</p>
+
+  <div class="layout" style="margin:14px 0 0">
+    <div class="result">
+      <b>Linear Search — O(n)</b><br>
+      Checks market records one by one to find the highest price.
+    </div>
+    <div class="result">
+      <b>HashMap — Average O(1) lookup</b><br>
+      Groups price records by crop for quick crop-wise access.
+    </div>
+    <div class="result">
+      <b>Recursion — CO-2</b><br>
+      A recursive function adds each market price and calls itself for the next record.
+    </div>
+    <div class="result">
+      <b>Base Case</b><br>
+      When the index reaches the number of records, the function returns zero.
+    </div>
+  </div>
+
+  <button class="secondary" onclick="showRecursiveTotal()">
+    Run Recursive Total Demo
+  </button>
+  <div class="result" id="recursiveResult">
+    Click the button to calculate the total using recursion.
+  </div>
+</section>
+</main>
+
+<footer>
+  KisanRate · Academic Project Demonstration · Sample data only
+</footer>
+
+<script>
+const database = {
+  Tomato: [
+    {market:"Market A",price:31},
+    {market:"Market B",price:29},
+    {market:"Market C",price:27},
+    {market:"Market D",price:25},
+    {market:"Market E",price:24},
+    {market:"Market F",price:22},
+    {market:"Market G",price:21},
+    {market:"Market H",price:20},
+    {market:"Market I",price:19},
+    {market:"Market J",price:28},
+    {market:"Market K",price:26},
+    {market:"Market L",price:23}
+  ],
+  Wheat: [
+    {market:"Market A",price:2275},
+    {market:"Market B",price:2240},
+    {market:"Market C",price:2300},
+    {market:"Market D",price:2210},
+    {market:"Market E",price:2260}
+  ],
+  Onion: [
+    {market:"Market A",price:31},
+    {market:"Market B",price:28},
+    {market:"Market C",price:34},
+    {market:"Market D",price:30},
+    {market:"Market E",price:27}
+  ]
+};
+
+const units = {
+  Tomato:"/kg",
+  Wheat:"/qtl",
+  Onion:"/kg"
+};
+
+const currency = n =>
+  "₹" + Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
+
+function selectedCrop() {
+  return document.getElementById("cropSelect").value;
+}
+
+function records() {
+  return database[selectedCrop()] || [];
+}
+
+// Recursive function: CO-2
+function recursiveSum(list,index=0) {
+  if(index >= list.length) {
+    return 0; // Base case
+  }
+
+  return Number(list[index].price) +
+         recursiveSum(list,index+1); // Recursive case
+}
+
+// Display prices and calculate statistics
+function render() {
+  const crop = selectedCrop();
+  const list = records();
+
+  // Find highest price using linear search
+  let best = null;
+
+  for(let market of list) {
+    if(best === null || market.price > best.price) {
+      best = market;
+    }
+  }
+
+  const avg = list.length
+    ? recursiveSum(list)/list.length
+    : 0;
+
+  document.getElementById("statCrop").textContent = crop;
+  document.getElementById("statMarkets").textContent = list.length;
+  document.getElementById("statBest").textContent =
+    best ? currency(best.price)+units[crop] : "—";
+
+  document.getElementById("statAverage").textContent =
+    list.length ? currency(avg)+units[crop] : "—";
+
+  document.getElementById("bestResult").innerHTML =
+    best
+    ? `<span class="pill">BEST PRICE</span><br>
+       <b style="font-size:22px">${currency(best.price)}${units[crop]}</b>
+       <br>${best.market} offers the highest sample price for ${crop}.`
+    : "No market records available.";
+
+  document.getElementById("averageResult").innerHTML =
+    `Average price: <b>${list.length ? currency(avg)+units[crop] : "—"}</b>
+     <br>${list.length} market record(s) included.`;
+
+  const query = document.getElementById("searchMarket")
+    .value.toLowerCase();
+
+  const filtered = list.filter(x =>
+    x.market.toLowerCase().includes(query)
+  );
+
+  document.getElementById("priceRows").innerHTML =
+    filtered.map(x => `
+      <tr class="${best && x.market===best.market ? 'best' : ''}">
+        <td>${x.market}</td>
+        <td>${crop}</td>
+        <td class="price">${currency(x.price)}${units[crop]}</td>
+        <td>${best && x.market===best.market
+          ? '<span class="pill">Highest</span>'
+          : 'Available'}</td>
+      </tr>
+    `).join("") ||
+    '<tr><td colspan="4">No matching markets found.</td></tr>';
+
+  const max = Math.max(...list.map(x=>x.price),1);
+
+  document.getElementById("chartList").innerHTML =
+    list.slice().sort((a,b)=>b.price-a.price).map(x => `
+      <div>
+        <div class="market-row">
+          <span>${x.market}</span>
+          <b>${currency(x.price)}${units[crop]}</b>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar" style="width:${x.price/max*100}%"></div>
+        </div>
+      </div>
+    `).join("") || "No records";
+}
+
+// Add or update a market price
+function savePrice() {
+  const crop = document.getElementById("formCrop").value;
+  const market = document.getElementById("formMarket").value.trim();
+  const priceInput = document.getElementById("formPrice");
+  const price = Number(priceInput.value);
+  const message = document.getElementById("message");
+
+  if(!market || priceInput.value === "" ||
+     !Number.isFinite(price) || price < 0) {
+    message.textContent =
+      "Please enter a market name and a valid non-negative price.";
+    return;
+  }
+
+  const found = database[crop].find(x =>
+    x.market.toLowerCase() === market.toLowerCase()
+  );
+
+  if(found) {
+    found.price = price;
+    message.textContent = "Market price updated successfully.";
+  } else {
+    database[crop].push({market,price});
+    message.textContent = "New market price added successfully.";
+  }
+
+  document.getElementById("cropSelect").value = crop;
+  document.getElementById("searchMarket").value = "";
+  document.getElementById("formMarket").value = "";
+  priceInput.value = "";
+
+  render();
+}
+
+// Run recursion demonstration
+function showRecursiveTotal() {
+  const list = records();
+  const total = recursiveSum(list);
+
+  document.getElementById("recursiveResult").innerHTML =
+    `Recursive total for ${selectedCrop()}:
+     <b>${currency(total)}${units[selectedCrop()]}</b>
+     <br>Number of records: ${list.length}
+     <br>Base case: index equals list length.`;
+}
+
+document.getElementById("cropSelect")
+  .addEventListener("change",render);
+
+document.getElementById("searchMarket")
+  .addEventListener("input",render);
+
+render();
+</script>
+</body>
+</html>
